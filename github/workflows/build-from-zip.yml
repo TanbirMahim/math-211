@@ -16,7 +16,7 @@ jobs:
 
       - name: Extract Android project
         run: |
-          unzip -o addition-master-android.zip -d .
+          unzip -o .github/workflows/addition-master-android.zip -d .
           chmod +x gradlew
 
       - uses: actions/setup-java@v4
