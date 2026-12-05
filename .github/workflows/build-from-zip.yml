@@ -2,11 +2,11 @@
 name: Build Addition Master APK
 
 on:
+  workflow_dispatch:
   push:
     paths:
       - 'github/workflows/addition-master-android.zip'
       - '.github/workflows/build-from-zip.yml'
-  workflow_dispatch:
 
 jobs:
   build:
@@ -24,6 +24,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
 
       - name: Extract project
         run: |
